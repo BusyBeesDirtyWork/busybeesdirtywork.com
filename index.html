@@ -1002,34 +1002,55 @@
   }
   a:focus-visible,button:focus-visible{outline:3px solid #a9c3ee;outline-offset:3px}
 
-  /* ---------- YouTube links ---------- */
-  .yt-head{
+  /* ---------- social links (YouTube + Instagram) ---------- */
+  .head-social,.foot-social{display:flex;align-items:center;gap:2px}
+  .head-social{flex:none}
+  .yt-head,.ig-head{
     display:inline-flex;align-items:center;justify-content:center;flex:none;
     width:44px;height:44px;border-radius:6px;text-decoration:none;
   }
-  .yt-head svg{width:34px;height:34px;display:block}
-  .yt-head:hover{background:rgba(255,255,255,.1)}
-  .yt-head:focus-visible{outline:3px solid #a9c3ee;outline-offset:2px}
-  .yt-foot{
+  .yt-head svg,.ig-head svg{width:34px;height:34px;display:block}
+  .yt-head:hover,.ig-head:hover{background:rgba(255,255,255,.1)}
+  .yt-head:focus-visible,.ig-head:focus-visible{outline:3px solid #a9c3ee;outline-offset:2px}
+  .yt-foot,.ig-foot{
     display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
     width:44px;height:44px;border-radius:6px;margin-top:2px;
   }
-  .yt-foot svg{width:32px;height:32px;display:block;flex:none}
-  .yt-foot:hover{background:rgba(255,255,255,.1)}
-  /* Phones: make room in the fixed header for the YouTube icon so it
-     sits fully on-screen next to the menu button instead of clipping
-     off the right edge — narrower header padding and gaps, a smaller
-     brand lockup, and 38px toggle/icon targets. */
+  .yt-foot svg,.ig-foot svg{width:32px;height:32px;display:block;flex:none}
+  .yt-foot:hover,.ig-foot:hover{background:rgba(255,255,255,.1)}
+  /* Narrower desktops/tablets: tighten the header gaps and tagline
+     width so both social icons sit fully on-screen beside the nav. */
+  @media (max-width:1080px){
+    .head-in{gap:14px}
+    .site-head .brand-name small{max-width:280px}
+  }
+  @media (min-width:821px) and (max-width:1080px){
+    nav.main-nav{gap:16px}
+  }
+  /* Phones: make room in the fixed header for both social icons so
+     they sit fully on-screen next to the menu button instead of
+     clipping off the right edge — narrower header padding and gaps,
+     a smaller brand lockup, and 36px toggle/icon targets. */
   @media (max-width:560px){
     .site-head .wrap{padding-left:12px;padding-right:12px}
-    .head-in{gap:8px}
-    .brand{gap:8px;min-width:0}
-    .brand-logo{width:38px;height:38px}
-    .brand-name{font-size:15.5px}
+    .head-in{gap:6px}
+    .brand{gap:6px;min-width:0}
+    .brand-logo{width:34px;height:34px}
+    .brand-name{font-size:13.5px}
     .site-head .brand-name small{max-width:148px;font-size:11px}
-    .nav-toggle{width:38px;height:38px}
-    .yt-head{width:38px;height:38px}
-    .yt-head svg{width:30px;height:30px}
+    .nav-toggle{width:36px;height:36px}
+    .yt-head,.ig-head{width:36px;height:36px}
+    .yt-head svg,.ig-head svg{width:28px;height:28px}
+  }
+  @media (max-width:380px){
+    .head-in{gap:5px}
+    .brand{gap:5px}
+    .brand-logo{width:30px;height:30px}
+    .brand-name{font-size:12px}
+    .site-head .brand-name small{max-width:132px;font-size:10px}
+    .nav-toggle{width:32px;height:32px}
+    .yt-head,.ig-head{width:32px;height:32px}
+    .yt-head svg,.ig-head svg{width:25px;height:25px}
   }
 
   /* ---------- chat greeting label (mobile only) ---------- */
@@ -1138,7 +1159,10 @@
         </div>
       </div>
     </nav>
-    <a class="yt-head" href="https://www.youtube.com/@busybeesdirtywork" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81z"/><path fill="#fff" d="M9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+    <div class="head-social">
+      <a class="yt-head" href="https://www.youtube.com/@busybeesdirtywork" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81z"/><path fill="#fff" d="M9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+      <a class="ig-head" href="https://www.instagram.com/siralistair_princessbonnie" target="_blank" rel="noopener" aria-label="Sir Alistair and Princess Bonnie on Instagram"><svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="ig-grad-head" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#ig-grad-head)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.35" fill="#fff"/></svg></a>
+    </div>
   </div>
 </header>
 
@@ -1555,7 +1579,10 @@
         </div>
         <div>Missoula, Montana</div>
         <div><a href="https://busybeesdirtywork.com">busybeesdirtywork.com</a></div>
-        <div><a class="yt-foot" href="https://www.youtube.com/@busybeesdirtywork" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81z"/><path fill="#fff" d="M9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a></div>
+        <div class="foot-social">
+          <a class="yt-foot" href="https://www.youtube.com/@busybeesdirtywork" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81z"/><path fill="#fff" d="M9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+          <a class="ig-foot" href="https://www.instagram.com/siralistair_princessbonnie" target="_blank" rel="noopener" aria-label="Sir Alistair and Princess Bonnie on Instagram"><svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="ig-grad-foot" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#ig-grad-foot)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.35" fill="#fff"/></svg></a>
+        </div>
       </div>
     </div>
     <div class="foot-base">
